@@ -1,0 +1,70 @@
+B58 Command Center - VIDEO ONLY PATCH
+
+Goal: Add the uploaded video only. Do not replace your full site.
+
+1) In GitHub, open your project repository.
+2) Go to the public folder.
+3) If there is no assets folder, create one: public/assets
+4) Upload this file:
+   public/assets/hero-video.mp4
+
+5) Open your main page file. It may be:
+   - index.html
+   - public/index.html
+
+6) Add this HTML near the top of your main dashboard/header area:
+
+<div class="hero-video-wrap">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="/assets/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+</div>
+
+7) Add this CSS near your other CSS:
+
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: brightness(0.65) contrast(1.2) saturate(0.9);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.88), rgba(0,0,0,0.45), rgba(0,0,0,0.9));
+}
+
+/* Make sure your header/hero container has these */
+.hero,
+.header,
+.command-hero,
+.dashboard-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Make sure the text/cards above the video stay clickable/visible */
+.hero > *,
+.header > *,
+.command-hero > *,
+.dashboard-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+8) Commit changes. Vercel should redeploy automatically.
+
+IMPORTANT:
+Do not upload this whole patch as your full site. Only add the video file and the code blocks.
