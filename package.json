@@ -1,0 +1,1 @@
+{"scripts":{"build":"mkdir -p public && cp -f index.html public/index.html && echo rollback static site ready"},"dependencies":{},"devDependencies":{}}
