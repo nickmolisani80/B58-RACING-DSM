@@ -1,0 +1,92 @@
+B58 PROFESSIONAL COMMAND CENTER PATCH
+
+Goal: Add the lighter professional race-team look without replacing your current site functions.
+
+UPLOAD THESE FILES TO GITHUB:
+1) public/assets/hero-video.mp4
+2) public/assets/pro-command-center.css
+
+THEN EDIT YOUR CURRENT public/index.html OR index.html:
+
+A) Add this line inside the <head> section:
+<link rel="stylesheet" href="/assets/pro-command-center.css">
+
+B) Add this block directly after the opening <body> tag, above your current dashboard content:
+
+<header class="b58-pro-hero">
+  <video autoplay muted loop playsinline poster="">
+    <source src="/assets/hero-video.mp4" type="video/mp4">
+  </video>
+
+  <div class="b58-pro-wrap">
+    <div class="b58-pro-topline">
+      <div class="b58-pro-badge">B58 Racing • Command Center</div>
+      <div class="b58-pro-badge">Professional Race Team Mode</div>
+    </div>
+
+    <div class="b58-pro-grid">
+      <div>
+        <h1 class="b58-pro-title">B58 Racing<br>Command Center</h1>
+        <p class="b58-pro-subtitle">Supra build data, race planning, track conditions, media, and performance logs in one live dashboard.</p>
+
+        <div class="b58-telemetry-strip">
+          <div class="b58-mini-card"><span>Boost</span><strong>44 PSI</strong></div>
+          <div class="b58-mini-card"><span>Power Map</span><strong>Map 3</strong></div>
+          <div class="b58-mini-card"><span>Public HP</span><strong>958+</strong></div>
+          <div class="b58-mini-card"><span>Status</span><strong>Ready</strong></div>
+        </div>
+      </div>
+
+      <div class="b58-glass b58-countdown-card">
+        <div class="b58-card-title">
+          <span>Next Event Countdown</span>
+          <span id="b58-event-name">Race Weekend</span>
+        </div>
+        <div class="b58-gauge-row">
+          <div class="b58-gauge"><strong id="b58-days">00</strong><span>Days</span></div>
+          <div class="b58-gauge"><strong id="b58-hours">00</strong><span>Hours</span></div>
+          <div class="b58-gauge"><strong id="b58-minutes">00</strong><span>Minutes</span></div>
+          <div class="b58-gauge"><strong id="b58-seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="b58-pro-nav">
+  <a href="#home">Home</a>
+  <a href="#supra">Supra</a>
+  <a href="#performance">Performance</a>
+  <a href="#tracks">Tracks</a>
+  <a href="#media">Media</a>
+  <a href="#events">Events</a>
+  <a href="#garage">Garage</a>
+  <a href="#public">Public Profile</a>
+</nav>
+
+C) Add this script right before the closing </body> tag:
+
+<script>
+  // Change this date later to your next real event.
+  const b58NextEventDate = new Date('2026-08-14T08:00:00-04:00');
+  function b58UpdateCountdown(){
+    const now = new Date();
+    let diff = b58NextEventDate - now;
+    if (diff < 0) diff = 0;
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    const set = (id,val) => { const el = document.getElementById(id); if(el) el.textContent = String(val).padStart(2,'0'); };
+    set('b58-days', days);
+    set('b58-hours', hours);
+    set('b58-minutes', minutes);
+    set('b58-seconds', seconds);
+  }
+  b58UpdateCountdown();
+  setInterval(b58UpdateCountdown, 1000);
+</script>
+
+IMPORTANT:
+Do not delete your existing buttons, scripts, cards, weather, track, dyno, Dragy, or media sections.
+This patch is designed to sit above them and restyle the page lighter.

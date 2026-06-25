@@ -1,0 +1,194 @@
+/* B58 Professional Race Team Command Center Theme
+   Safe patch: this styles only the new hero/dashboard area and lightly modernizes existing sections. */
+:root{
+  --b58-bg:#eef2f6;
+  --b58-panel:rgba(255,255,255,.72);
+  --b58-panel-solid:#ffffff;
+  --b58-text:#111827;
+  --b58-muted:#5b6472;
+  --b58-blue:#1d6cff;
+  --b58-cyan:#00b7ff;
+  --b58-red:#d71920;
+  --b58-border:rgba(15,23,42,.14);
+  --b58-shadow:0 18px 45px rgba(15,23,42,.18);
+}
+body{
+  background:linear-gradient(135deg,#f7f9fc 0%,#e7edf5 45%,#f9fbff 100%) !important;
+  color:var(--b58-text) !important;
+}
+.b58-pro-hero{
+  position:relative;
+  min-height:42vh;
+  overflow:hidden;
+  border-radius:0 0 28px 28px;
+  box-shadow:var(--b58-shadow);
+  isolation:isolate;
+}
+.b58-pro-hero video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+}
+.b58-pro-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.45),rgba(255,255,255,.18));
+  z-index:-2;
+}
+.b58-pro-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(0,183,255,.20),transparent 32%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(238,242,246,.72));
+  z-index:-1;
+}
+.b58-pro-wrap{
+  max-width:1220px;
+  margin:0 auto;
+  padding:34px 18px 28px;
+}
+.b58-pro-topline{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:center;
+  margin-bottom:22px;
+}
+.b58-pro-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border:1px solid var(--b58-border);
+  border-radius:999px;
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 22px rgba(15,23,42,.08);
+  color:#1f2937;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-size:12px;
+}
+.b58-pro-title{
+  margin:0;
+  font-size:clamp(34px,6vw,76px);
+  line-height:.92;
+  letter-spacing:-.06em;
+  color:#0f172a;
+  text-transform:uppercase;
+  text-shadow:0 2px 0 rgba(255,255,255,.75);
+}
+.b58-pro-subtitle{
+  margin:12px 0 0;
+  max-width:690px;
+  color:#233044;
+  font-weight:700;
+  font-size:clamp(14px,2vw,18px);
+}
+.b58-pro-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:18px;
+  align-items:end;
+}
+.b58-glass{
+  background:var(--b58-panel);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 16px 34px rgba(15,23,42,.14);
+  backdrop-filter:blur(18px) saturate(1.2);
+  border-radius:22px;
+}
+.b58-countdown-card{padding:18px;}
+.b58-card-title{
+  margin:0 0 12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#0f172a;
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:900;
+}
+.b58-gauge-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.b58-gauge{
+  min-height:108px;
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(241,246,252,.80));
+  border:1px solid rgba(15,23,42,.12);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.b58-gauge::before{
+  content:"";
+  position:absolute;
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  border:8px solid rgba(29,108,255,.14);
+  border-top-color:rgba(29,108,255,.75);
+  transform:rotate(35deg);
+}
+.b58-gauge strong{font-size:34px;z-index:1;color:#0f172a;line-height:1;font-variant-numeric:tabular-nums;}
+.b58-gauge span{font-size:11px;z-index:1;color:var(--b58-muted);font-weight:900;letter-spacing:.14em;margin-top:8px;}
+.b58-telemetry-strip{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.b58-mini-card{
+  padding:14px;
+  border-radius:18px;
+  background:rgba(255,255,255,.70);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 10px 24px rgba(15,23,42,.10);
+}
+.b58-mini-card span{display:block;color:var(--b58-muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;}
+.b58-mini-card strong{display:block;margin-top:7px;color:#111827;font-size:22px;line-height:1;}
+.b58-pro-nav{
+  max-width:1220px;
+  margin:18px auto 0;
+  padding:0 18px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.b58-pro-nav a,.b58-pro-nav button{
+  border:1px solid rgba(15,23,42,.12);
+  background:rgba(255,255,255,.78);
+  color:#111827 !important;
+  text-decoration:none;
+  border-radius:999px;
+  padding:11px 15px;
+  font-weight:900;
+  box-shadow:0 8px 22px rgba(15,23,42,.08);
+  cursor:pointer;
+}
+.b58-pro-nav a:hover,.b58-pro-nav button:hover{transform:translateY(-1px);border-color:rgba(29,108,255,.45);}
+/* Lighten common existing cards without breaking their functions */
+.card,.panel,.section,.tile,.widget,main section{
+  background:rgba(255,255,255,.82) !important;
+  color:#111827 !important;
+  border-color:rgba(15,23,42,.12) !important;
+  box-shadow:0 12px 30px rgba(15,23,42,.10) !important;
+}
+.card p,.panel p,.section p,.tile p,.widget p,main section p{color:#374151 !important;}
+@media(max-width:850px){
+  .b58-pro-grid{grid-template-columns:1fr;}
+  .b58-gauge-row,.b58-telemetry-strip{grid-template-columns:repeat(2,1fr);}
+  .b58-pro-hero{min-height:52vh;}
+}
